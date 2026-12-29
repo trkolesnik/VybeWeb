@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="description" content="VYBE — музыка в твоём ритме. Скачай приложение для Android.">
+  <title>VYBE — музыка в твоём ритме</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090a0d;--panel:#111318;--muted:#9a9eaa;--text:#f7f7fa;--lime:#c8ff55;--line:rgba(255,255,255,.09)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 15%,rgba(151,205,61,.13),transparent 34%),radial-gradient(ellipse at 12% 75%,rgba(82,103,255,.10),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:850;letter-spacing:3px}
+    .mark{width:34px;height:34px;border-radius:11px;background:var(--lime);display:grid;place-items:center;color:#10130a;font-size:19px;font-weight:950;box-shadow:0 0 30px #c8ff5533}
+    .version{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:99px}
+    main{padding:76px 0 70px}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:12px;font-weight:750;letter-spacing:2px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+    h1{font-size:clamp(54px,8vw,92px);line-height:.93;letter-spacing:-.075em;margin:24px 0 22px;font-weight:900}
+    h1 span{color:var(--lime)}
+    .lead{max-width:470px;color:#b5b8c2;font-size:17px;line-height:1.7;margin:0 0 32px}
+    .actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+    .download{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:#10130a;padding:17px 24px;border-radius:15px;font-weight:850;font-size:15px;box-shadow:0 10px 35px #c8ff5526;transition:transform .2s,box-shadow .2s}
+    .download:hover{transform:translateY(-3px);box-shadow:0 15px 42px #c8ff5540}
+    .download svg{width:19px;height:19px}
+    .subnote{font-size:12px;color:var(--muted);line-height:1.5}
+    .visual{position:relative;min-height:420px;display:grid;place-items:center}
+    .orb{position:absolute;width:330px;height:330px;border-radius:50%;background:linear-gradient(145deg,#d9ff7d,#86b832 55%,#243b12);filter:blur(.2px);opacity:.92;box-shadow:0 0 100px #b8ef4b2b}
+    .orb:before,.orb:after{content:"";position:absolute;border:1px solid #ffffff36;border-radius:50%;inset:23px}
+    .orb:after{inset:48px}
+    .disc{position:relative;width:275px;height:275px;border-radius:50%;background:repeating-radial-gradient(circle at center,#17191d 0 2px,#292d32 3px 4px,#101216 5px 7px);box-shadow:0 28px 65px #0009;display:grid;place-items:center;transform:rotate(-18deg)}
+    .disc:before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(130deg,transparent 35%,#ffffff18 48%,transparent 60%)}
+    .disc-center{width:88px;height:88px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:#10130a;font-size:23px;font-weight:950;letter-spacing:-2px;box-shadow:0 0 30px #c8ff5540;z-index:3}
+    .artist-orbit{position:absolute;inset:0;z-index:2;pointer-events:none}
+    .artist-chip{position:absolute;width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid #e8ad32;box-shadow:0 5px 20px #000b,0 0 14px #ffb52c44;background:#20232a}
+    .artist-chip img{width:100%;height:100%;object-fit:cover;display:block}
+    .artist-chip span{position:absolute;left:0;right:0;bottom:0;padding:10px 2px 3px;background:linear-gradient(transparent,#000e);font-size:7px;font-weight:800;text-align:center;letter-spacing:.2px;color:white;white-space:nowrap}
+    .artist-chip:nth-child(1){left:8%;top:9%}.artist-chip:nth-child(2){right:8%;top:9%}.artist-chip:nth-child(3){right:2%;bottom:12%}.artist-chip:nth-child(4){left:39%;bottom:1%}.artist-chip:nth-child(5){left:2%;top:58%}
+    .artist-chip img{animation:avatarAppear .35s ease both}
+    @keyframes avatarAppear{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+    .float{position:absolute;background:#171a20;border:1px solid #ffffff16;border-radius:15px;padding:13px 16px;box-shadow:0 15px 40px #0006;backdrop-filter:blur(12px)}
+    .float strong{display:block;font-size:13px}.float small{color:var(--muted);font-size:11px}
+    .f1{top:45px;right:0}.f2{bottom:42px;left:0}
+    .bars{display:flex;gap:3px;align-items:end;height:20px;margin-top:8px}.bars i{display:block;width:4px;border-radius:5px;background:var(--lime);height:45%}.bars i:nth-child(2){height:85%}.bars i:nth-child(3){height:60%}.bars i:nth-child(4){height:100%}.bars i:nth-child(5){height:70%}.bars i:nth-child(6){height:35%}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:65px}
+    .feature{background:linear-gradient(145deg,#15181e,#101216);border:1px solid var(--line);border-radius:18px;padding:22px}
+    .feature .ico{width:37px;height:37px;border-radius:11px;background:#c8ff5517;color:var(--lime);display:grid;place-items:center;font-size:18px;margin-bottom:17px}
+    .feature b{display:block;font-size:14px;margin-bottom:7px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+    footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#777c88;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    footer a{color:#b7bbc5}
+    .status{margin-top:14px;font-size:12px;color:var(--muted);min-height:18px}
+
+    .archive{margin-top:76px;padding-top:34px;border-top:1px solid var(--line)}
+    .archive-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}
+    .archive h2{font-size:clamp(30px,5vw,43px);letter-spacing:-.055em;margin:12px 0 0}
+    .archive h2 span{color:var(--lime)}
+    .archive-count{color:var(--muted);font-size:12px}
+    .archive-list{display:grid;gap:10px}
+    .archive-item{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#12151a;border:1px solid var(--line);border-radius:15px;padding:16px 18px}
+    .archive-info{min-width:0}.archive-info strong{display:block;font-size:14px}.archive-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px;overflow-wrap:anywhere}
+    .archive-download{flex-shrink:0;color:var(--lime);font:inherit;font-size:12px;font-weight:800;padding:10px 13px;border:1px solid #c8ff5544;border-radius:10px;background:transparent;display:inline-block;text-decoration:none}
+    .archive-download:hover{background:#c8ff5514}
+    .latest-tag{display:inline-block;margin-left:8px;color:var(--lime);font-size:10px;letter-spacing:1px}
+    .load-error{color:#ffbd75}
+    @media(max-width:760px){.archive{margin-top:48px}.archive-item{padding:14px}.archive-download{padding:9px 10px}.wrap{width:min(100% - 32px,540px)}header{height:70px}main{padding:55px 0 48px}.hero{grid-template-columns:1fr;gap:20px}.visual{min-height:330px;grid-row:2}.orb{width:260px;height:260px}.disc{width:220px;height:220px}.disc-center{width:72px;height:72px;font-size:20px}.f1{right:2px;top:15px}.f2{left:0;bottom:15px}h1{font-size:clamp(58px,16vw,82px);margin-top:20px}.lead{font-size:15px}.features{grid-template-columns:1fr;margin-top:35px}.feature{padding:18px}.subnote{max-width:150px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="VYBE — главная"><span class="mark">V</span> VYBE</a>
+      <span class="version" id="headerVersion">ANDROID · проверка версии…</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> ТВОЯ МУЗЫКА. ТВОЙ РИТМ.</div>
+          <h1>FEEL<br>THE <span>VYBE.</span></h1>
+          <p class="lead">Музыка, которая всегда с тобой. Открой приложение, найди свой звук и погрузись в собственную волну.</p>
+          <div class="actions">
+            <a class="download" id="downloadBtn" href="https://github.com/trkolesnik/VYBE/raw/refs/heads/main/VYBE-6.0.apk?download=1" download="vybe.apk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              Скачать VYBE
+            </a>
+            <span class="subnote" id="latestMeta">APK для Android<br>Определяем версию и размер…</span>
+          </div>
+          <div class="status" id="status" aria-live="polite"></div>
+        </div>
+
+        <div class="visual" aria-hidden="true">
+          <div class="orb"></div>
+          <div class="disc">
+            <div class="artist-orbit" id="artistOrbit" aria-label="Случайные музыкальные исполнители"></div>
+            <div class="disc-center">VYBE</div>
+          </div>
+          <div class="float f1"><strong>YOUR WAVE</strong><small>Find your frequency</small><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="float f2"><strong>♫ &nbsp; MUSIC MODE</strong><small>Made for your moments</small></div>
+        </div>
+      </section>
+
+      <section class="archive" id="archiveSection" hidden>
+        <div class="archive-head">
+          <div><div class="eyebrow"><span class="dot"></span> ПРЕДЫДУЩИЕ РЕЛИЗЫ</div><h2>Архив <span>версий.</span></h2></div>
+          <span class="archive-count" id="archiveCount"></span>
+        </div>
+        <div class="archive-list" id="archiveList"></div>
+      </section>
+
+      <section class="features" aria-label="Особенности">
+        <article class="feature"><div class="ico">♫</div><b>Твоя музыкальная волна</b><p>Запускай любимую музыку и находи звучание под настроение.</p></article>
+        <article class="feature"><div class="ico">◈</div><b>Всё в одном месте</b><p>Удобный музыкальный интерфейс без лишних отвлечений.</p></article>
+        <article class="feature"><div class="ico">↗</div><b>Всегда под рукой</b><p>Установи VYBE на Android и слушай там, где удобно.</p></article>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 VYBE. Сделано для твоего ритма.</span>
+      <a href="https://github.com/trkolesnik/VYBE" target="_blank" rel="noopener noreferrer">Исходный код на GitHub ↗</a>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const OWNER = 'trkolesnik';
+      const REPO = 'VYBE';
+      const BRANCH = 'main';
+      const API = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+      const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+      const FALLBACK = {
+        name: 'VYBE-6.0.apk',
+        path: 'VYBE-6.0.apk',
+        version: [6, 0],
+        versionLabel: '6.0',
+        size: null
+      };
+
+      const button = document.getElementById('downloadBtn');
+      const latestMeta = document.getElementById('latestMeta');
+      const headerVersion = document.getElementById('headerVersion');
+      const archiveSection = document.getElementById('archiveSection');
+      const archiveList = document.getElementById('archiveList');
+      const archiveCount = document.getElementById('archiveCount');
+      const status = document.getElementById('status');
+
+      function getVersion(path) {
+        const file = path.split('/').pop();
+        const match = file.match(/(?:vybe[\s_-]*)?v?(\d+(?:\.\d+)+)(?=\.apk$)/i)
+          || file.match(/v?(\d+(?:\.\d+)+)(?=\.apk$)/i);
+        if (!match) return null;
+        const parts = match[1].split('.').map(n => Number.parseInt(n, 10));
+        return { parts, label: parts.join('.') };
+      }
+
+      function compareVersions(a, b) {
+        const length = Math.max(a.length, b.length);
+        for (let i = 0; i < length; i++) {
+          const diff = (a[i] || 0) - (b[i] || 0);
+          if (diff) return diff;
+        }
+        return 0;
+      }
+
+      function formatSize(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return 'размер уточняется';
+        const mb = bytes / (1024 * 1024);
+        return `${mb.toFixed(1).replace('.', ',')} МБ`;
+      }
+
+      function downloadUrl(path) {
+        return RAW + path.split('/').map(encodeURIComponent).join('/');
+      }
+
+      function safeText(value) {
+        return String(value).replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function setLatest(item, isFallback = false) {
+        const url = isFallback
+          ? 'https://github.com/trkolesnik/VYBE/raw/refs/heads/main/VYBE-6.0.apk?download=1'
+          : `https://github.com/${OWNER}/${REPO}/raw/refs/heads/${BRANCH}/${item.path.split('/').map(encodeURIComponent).join('/')}?download=1`;
+        button.href = url;
+        button.dataset.apkUrl = url;
+        button.dataset.filename = 'vybe.apk';
+        button.setAttribute('download', 'vybe.apk');
+        latestMeta.innerHTML = `APK для Android<br>Версия ${safeText(item.versionLabel)} · ${formatSize(item.size)}`;
+        headerVersion.textContent = `ANDROID · v${item.versionLabel}`;
+      }
+
+      function renderArchive(items) {
+        if (!items.length) {
+          archiveSection.hidden = true;
+          return;
+        }
+        archiveSection.hidden = false;
+        archiveCount.textContent = `${items.length} ${items.length === 1 ? 'версия' : 'версии'}`;
+        archiveList.innerHTML = items.map(item => `
+          <div class="archive-item">
+            <div class="archive-info">
+              <strong>VYBE ${safeText(item.versionLabel)}</strong>
+              <small>${safeText(item.name)} · ${formatSize(item.size)}</small>
+            </div>
+            <a class="archive-download" href="https://github.com/${OWNER}/${REPO}/raw/refs/heads/${BRANCH}/${item.path.split('/').map(encodeURIComponent).join('/')}?download=1">Скачать ↓</a>
+          </div>
+        `).join('');
+      }
+
+      async function loadArtistAvatars() {
+        const orbit = document.getElementById('artistOrbit');
+        const artists = [
+          ['Zivert', 'ZIVERT'],
+          ['Анна Асти', 'ANNA ASTI'],
+          ['Баста', 'БАСТА'],
+          ['Miyagi', 'MIYAGI'],
+          ['Полина Гагарина', 'П. ГАГАРИНА'],
+          ['МакSим', 'MAKSIM'],
+          ['Дима Билан', 'ДИМА БИЛАН'],
+          ['Егор Крид', 'ЕГОР КРИД'],
+          ['Сергей Лазарев', 'ЛАЗАРЕВ'],
+          ['Клава Кока', 'КЛАВА КОКА'],
+          ['Мот (рэпер)', 'МОТ'],
+          ['Niletto', 'NILETTO'],
+          ['Люся Чеботина', 'ЧЕБОТИНА'],
+          ['Ирина Дубцова', 'ДУБЦОВА'],
+          ['Григорий Лепс', 'ЛЕПС'],
+          ['Тимати', 'ТИМАТИ'],
+          ['Ольга Бузова', 'БУЗОВА'],
+          ['Скриптонит', 'СКРИПТОНИТ'],
+          ['Элджей', 'ЭЛДЖЕЙ'],
+          ['Даня Милохин', 'ДАНЯ']
+        ];
+
+        // Fisher–Yates shuffle: a different random selection on each page load.
+        const pool = [...artists];
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const selected = pool.slice(0, 5);
+        orbit.innerHTML = selected.map(([page, label]) => `
+          <div class="artist-chip">
+            <img alt="${safeText(label)}" loading="eager">
+            <span>${safeText(label)}</span>
+          </div>
+        `).join('');
+
+        const chips = [...orbit.querySelectorAll('.artist-chip')];
+        await Promise.all(chips.map(async (chip, index) => {
+          const [page] = selected[index];
+          const img = chip.querySelector('img');
+          try {
+            const endpoint = `https://ru.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(page)}`;
+            const response = await fetch(endpoint, { headers: { 'Accept': 'application/json' } });
+            if (!response.ok) throw new Error('Artist image unavailable');
+            const data = await response.json();
+            const thumbnail = data.thumbnail && data.thumbnail.source;
+            if (!thumbnail) throw new Error('No portrait available');
+            img.src = thumbnail;
+          } catch (_) {
+            // No fake faces or colored placeholder portraits.
+            chip.remove();
+          }
+        }));
+      }
+      loadArtistAvatars();
+
+      async function loadVersions() {
+        try {
+          const response = await fetch(API, {
+            headers: { 'Accept': 'application/vnd.github+json' },
+            cache: 'no-store'
+          });
+          if (!response.ok) throw new Error(`GitHub API: ${response.status}`);
+          const data = await response.json();
+          if (!Array.isArray(data.tree)) throw new Error('Invalid repository tree');
+
+          const apks = data.tree
+            .filter(entry => entry.type === 'blob' && /\.apk$/i.test(entry.path))
+            .map(entry => {
+              const parsed = getVersion(entry.path);
+              if (!parsed) return null;
+              return {
+                name: entry.path.split('/').pop(),
+                path: entry.path,
+                version: parsed.parts,
+                versionLabel: parsed.label,
+                size: entry.size
+              };
+            })
+            .filter(Boolean)
+            .sort((a, b) => compareVersions(b.version, a.version) || a.name.localeCompare(b.name));
+
+          if (!apks.length) throw new Error('No versioned APK files found');
+
+          const latest = apks[0];
+          setLatest(latest);
+          renderArchive(apks.slice(1));
+          status.textContent = `Обновлено автоматически из GitHub · найдено APK: ${apks.length}`;
+        } catch (error) {
+          // Рабочий запасной вариант, если GitHub API временно недоступен.
+          setLatest(FALLBACK, true);
+          archiveSection.hidden = true;
+          status.textContent = 'Не удалось обновить список с GitHub. Показана резервная версия 6.0.';
+          status.classList.add('load-error');
+          console.warn('VYBE version lookup failed:', error);
+        }
+      }
+
+      loadVersions();
+    })();
+  </script>
+</body>
+</html>
